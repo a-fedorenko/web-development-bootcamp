@@ -21,3 +21,12 @@
 
 Папка: [`section_02/project_16`](section_02/project_16)  
 Сторінка: <https://a-fedorenko.github.io/web-development-bootcamp/section_02/project_16/>
+
+### Проєкт 22. Birthday Invite
+
+Запрошення на день народження. На сторінці є дата, зображення торта, список того, що взяти з собою, і посилання на місце святкування в Google Maps. У проєкті використано списки, зображення і посилання.
+
+Технології: HTML.
+
+Папка: [`section_03/project_22`](section_03/project_22)  
+Сторінка: <https://a-fedorenko.github.io/web-development-bootcamp/section_03/project_22/>
