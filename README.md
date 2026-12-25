@@ -13,5 +13,11 @@
 
 ## Проєкти
 
-| № | Розділ курсу | Проєкт | Код | Демо |
-|---|---|---|---|---|
+### Проєкт 16. Movie Ranking
+
+Сторінка з трьома улюбленими фільмами: Interstellar, The Grand Budapest Hotel і Parasite. Для кожного є назва і короткий опис. У проєкті використано заголовки різних рівнів, абзаци і горизонтальну лінію.
+
+Технології: HTML.
+
+Папка: [`section_02/project_16`](section_02/project_16)  
+Сторінка: <https://a-fedorenko.github.io/web-development-bootcamp/section_02/project_16/>
