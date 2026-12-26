@@ -1,0 +1,46 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<section class="form-page">
+  <a class="back-link" href="/">← Back to library</a>
+  <p class="eyebrow">Reading journal</p>
+  <h1><%= heading %></h1>
+  <p class="form-intro">Keep the details and ideas you want to remember.</p>
+
+  <% if (error) { %>
+    <p class="notice error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form class="book-form" action="<%= action %>" method="post">
+    <label for="title">Book title</label>
+    <input id="title" name="title" type="text" maxlength="200" value="<%= book.title %>" required>
+
+    <label for="author">Author</label>
+    <input id="author" name="author" type="text" maxlength="160" value="<%= book.author %>" required>
+
+    <div class="form-grid">
+      <div>
+        <label for="rating">Your rating</label>
+        <select id="rating" name="rating" required>
+          <% [5, 4, 3, 2, 1].forEach((rating) => { %>
+            <option value="<%= rating %>" <%= Number(book.rating) === rating ? "selected" : "" %>><%= rating %> / 5</option>
+          <% }); %>
+        </select>
+      </div>
+      <div>
+        <label for="readAt">Date finished</label>
+        <input id="readAt" name="readAt" type="date" value="<%= book.read_at %>" required>
+      </div>
+    </div>
+
+    <label for="notes">Notes and memorable ideas</label>
+    <textarea id="notes" name="notes" rows="7" maxlength="10000" placeholder="What would you like to remember?"><%= book.notes %></textarea>
+    <p class="field-hint">The cover is looked up from Open Library using the title and author.</p>
+
+    <div class="form-actions">
+      <a class="button button-light" href="/">Cancel</a>
+      <button class="button button-dark" type="submit"><%= book.id ? "Save changes" : "Add book" %></button>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

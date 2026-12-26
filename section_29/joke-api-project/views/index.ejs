@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5f5">
+  <link rel="stylesheet" href="/styles/main.css">
+  <title>Joke Journal</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">Joke Journal</a>
+    <nav aria-label="Main navigation">
+      <a href="#latest">Latest</a>
+      <a href="#categories">Categories</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <h1>One joke.<br>A better day.</h1>
+      <p class="intro-copy">A small collection of laughs from around the web.</p>
+    </section>
+
+    <section class="category-section" id="categories" aria-labelledby="category-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="category-heading">Choose a category</h2>
+        </div>
+      </div>
+      <form class="joke-form" action="/joke#latest" method="get">
+        <div class="form-row">
+          <label class="visually-hidden" for="category">Joke category</label>
+          <select id="category" name="category">
+            <% categories.forEach((category) => { %>
+              <option value="<%= category %>" <%= selectedCategory === category ? "selected" : "" %>><%= category %></option>
+            <% }); %>
+          </select>
+          <button type="submit">Get a joke</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="posts-section" id="latest" aria-labelledby="latest-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="latest-heading">Today’s joke</h2>
+        </div>
+      </div>
+
+      <% if (error) { %>
+        <p class="error-message" role="alert"><%= error %></p>
+      <% } else if (joke) { %>
+        <article class="post-card" aria-live="polite">
+          <div class="post-meta">
+            <span>JokeAPI</span>
+          </div>
+          <% if (joke.type === "single") { %>
+            <p class="post-content"><%= joke.text %></p>
+          <% } else { %>
+            <p class="post-content"><%= joke.setup %></p>
+            <p class="post-delivery"><%= joke.delivery %></p>
+          <% } %>
+        </article>
+      <% } else { %>
+        <article class="post-card empty-post">
+          <div class="post-meta"><span>JokeAPI</span></div>
+          <h3>No joke yet</h3>
+          <p class="post-content">Choose a category above and your first joke will appear here.</p>
+        </article>
+      <% } %>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Joke Journal · A project powered by a public API.</span>
+    <a href="https://v2.jokeapi.dev/" target="_blank" rel="noreferrer">About JokeAPI</a>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<%- include("partials/header", { pageTitle: "Library" }) %>
+
+<section class="hero">
+  <h1>Books &amp; notes</h1>
+  <p class="hero-copy">Keep the books you’ve finished and the ideas you want to remember.</p>
+</section>
+
+<section class="posts-section" aria-labelledby="library-heading">
+  <div class="section-heading">
+    <h2 id="library-heading">Books I’ve read</h2>
+    <div class="library-tools">
+      <p class="post-count"><%= books.length %> <%= books.length === 1 ? "book" : "books" %></p>
+      <form class="sort-form" method="get" action="/">
+        <label for="sort">Sort</label>
+        <select id="sort" name="sort" onchange="this.form.submit()">
+          <option value="recent" <%= sort === "recent" ? "selected" : "" %>>Most recent</option>
+          <option value="rating" <%= sort === "rating" ? "selected" : "" %>>Highest rated</option>
+          <option value="title" <%= sort === "title" ? "selected" : "" %>>Title</option>
+        </select>
+      </form>
+    </div>
+  </div>
+
+  <% if (error) { %>
+    <p class="notice error" role="alert"><%= error %></p>
+  <% } %>
+
+  <% if (notice) { %>
+    <p class="notice" role="status"><%= notice %></p>
+  <% } %>
+
+  <% if (books.length === 0 && !error) { %>
+    <div class="empty-state">
+      <h3>No books yet</h3>
+      <p>Add your first book to get started.</p>
+      <a class="text-link" href="/books/new">Add a book</a>
+    </div>
+  <% } else if (books.length > 0) { %>
+    <div class="post-list">
+      <% books.forEach((book) => { %>
+        <article class="post-card book-card">
+          <div class="book-cover">
+            <% if (book.cover_id) { %>
+              <img
+                src="https://covers.openlibrary.org/b/id/<%= book.cover_id %>-M.jpg"
+                alt="Cover of <%= book.title %>"
+                loading="lazy"
+              >
+            <% } else { %>
+              <div class="cover-placeholder">No cover</div>
+            <% } %>
+          </div>
+          <div class="post-body">
+            <div class="post-meta">
+              <span>Read <time datetime="<%= book.read_at %>"><%= book.read_at %></time></span>
+            </div>
+            <h3><%= book.title %></h3>
+            <p class="book-author">by <%= book.author %></p>
+            <p class="book-rating" aria-label="Rating: <%= book.rating %> out of 5">
+              <span aria-hidden="true"><%= "★".repeat(book.rating) %><%= "☆".repeat(5 - book.rating) %></span>
+              <span><%= book.rating %>/5</span>
+            </p>
+            <% if (book.notes) { %>
+              <p class="post-content"><%= book.notes %></p>
+            <% } %>
+            <div class="post-actions">
+              <a class="post-action" href="/books/<%= book.id %>/edit">Edit</a>
+              <form action="/books/<%= book.id %>/delete" method="post">
+                <button class="post-action delete-button" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>

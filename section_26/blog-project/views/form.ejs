@@ -1,0 +1,43 @@
+<%- include("partials/header", { pageTitle }) %>
+
+<section class="form-page">
+  <a class="back-link" href="/">← Back to all posts</a>
+  <p class="eyebrow"><%= post.id ? "Make it yours" : "Start writing" %></p>
+  <h1><%= heading %></h1>
+  <p class="form-intro">Write it as it comes. You can always come back and edit it later.</p>
+
+  <% if (error) { %>
+    <p class="form-error" role="alert"><%= error %></p>
+  <% } %>
+
+  <form class="post-form" action="<%= action %>" method="post">
+    <label for="title">Title</label>
+    <input
+      id="title"
+      name="title"
+      type="text"
+      maxlength="120"
+      placeholder="Give this thought a name"
+      value="<%= post.title %>"
+      required
+    >
+
+    <label for="content">Your post</label>
+    <textarea
+      id="content"
+      name="content"
+      rows="12"
+      maxlength="10000"
+      placeholder="What's on your mind?"
+      required
+    ><%= post.content %></textarea>
+    <p class="field-hint">Up to 10,000 characters. Posts stay in memory until the server restarts.</p>
+
+    <div class="form-actions">
+      <a class="button button-light" href="/">Cancel</a>
+      <button class="button button-dark" type="submit"><%= post.id ? "Save changes" : "Publish post" %></button>
+    </div>
+  </form>
+</section>
+
+<%- include("partials/footer") %>

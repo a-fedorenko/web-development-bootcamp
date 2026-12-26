@@ -1,0 +1,46 @@
+<%- include("partials/header", { pageTitle: "Home" }) %>
+
+<section class="hero">
+  <h1>Thoughts &amp; stories</h1>
+  <p class="hero-copy">A simple place to write and share your thoughts.</p>
+</section>
+
+<section class="posts-section" aria-labelledby="posts-heading">
+  <div class="section-heading">
+    <div>
+      <h2 id="posts-heading">Recent writing</h2>
+    </div>
+    <p class="post-count"><%= posts.length %> <%= posts.length === 1 ? "entry" : "entries" %></p>
+  </div>
+
+  <% if (posts.length === 0) { %>
+    <div class="empty-state">
+      <h3>No posts yet</h3>
+      <p>Create your first post to get started.</p>
+      <a class="text-link" href="/posts/new">Write a post</a>
+    </div>
+  <% } else { %>
+    <div class="post-list">
+      <% posts.forEach((post) => { %>
+        <article class="post-card">
+          <div class="post-body">
+            <div class="post-meta">
+              <time datetime="<%= post.createdAt %>"><%= new Date(post.createdAt).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" }) %></time>
+              <% if (post.updatedAt) { %><span>Edited</span><% } %>
+            </div>
+            <h3><%= post.title %></h3>
+            <p class="post-content"><%= post.content %></p>
+            <div class="post-actions">
+              <a class="post-action" href="/posts/<%= post.id %>/edit">Edit</a>
+              <form action="/posts/<%= post.id %>/delete" method="post">
+                <button class="post-action delete-button" type="submit">Delete</button>
+              </form>
+            </div>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</section>
+
+<%- include("partials/footer") %>
